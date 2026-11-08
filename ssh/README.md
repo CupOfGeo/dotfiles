@@ -63,7 +63,7 @@ Append it to `ssh/authorized_keys` in this repo (with a trailing comment naming
 the machine), then:
 
 ```bash
-cd ~/dotfiles/ssh && ./install.sh
+cd ~/Code/home-config/dotfiles/ssh && ./install.sh
 ```
 
 Confirm the key list at the prompt. The installer then generates host keys,
@@ -183,7 +183,7 @@ Beyond that:
 Every other module in this repo symlinks. This one copies
 `sshd_config.d/010-dotfiles.conf` to `/etc/ssh/sshd_config.d/` as root, because
 sshd reads that file as root — a symlink into a user-writable repo would mean
-anyone who can write `~/dotfiles` can rewrite the SSH server's config. Edit the
+anyone who can write the dotfiles repo can rewrite the SSH server's config. Edit the
 copy in this repo and re-run `install.sh`; edits made directly in `/etc` are
 overwritten.
 

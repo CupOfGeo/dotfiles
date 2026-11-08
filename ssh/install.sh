@@ -128,7 +128,7 @@ else
 fi
 
 # The drop-in is COPIED, not symlinked. sshd reads it as root; a symlink into a
-# user-writable repo would let anyone who can write ~/dotfiles change the SSH
+# user-writable repo would let anyone who can write the dotfiles repo change the SSH
 # server's config. Copy it root-owned instead.
 log_step "Installing sshd drop-in (requires sudo)"
 tmp="$(mktemp)"

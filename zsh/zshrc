@@ -1,11 +1,13 @@
 # machine-local secrets, not tracked in dotfiles
 [ -f ~/.secrets ] && source ~/.secrets
-source $HOME/dotfiles/zsh/aliases.sh
+# Repo root, resolved through the ~/.zshrc symlink, so the clone can live anywhere.
+DOTFILES=${${(%):-%x}:A:h:h}
+source $DOTFILES/zsh/aliases.sh
 
 # Auto-color each iTerm2 tab (runs before p10k instant prompt).
-[[ -r ~/dotfiles/iterm/tab-color.sh ]] && source ~/dotfiles/iterm/tab-color.sh
+[[ -r $DOTFILES/iterm/tab-color.sh ]] && source $DOTFILES/iterm/tab-color.sh
 # Tint the background while ssh is running.
-[[ -r ~/dotfiles/iterm/ssh-color.sh ]] && source ~/dotfiles/iterm/ssh-color.sh
+[[ -r $DOTFILES/iterm/ssh-color.sh ]] && source $DOTFILES/iterm/ssh-color.sh
 
 
 # Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
@@ -130,11 +132,11 @@ path=($NVM_DIR/versions/node/*/bin(nN[-1]) $path)  # newest node, skips slow `nv
 
 
 . "$HOME/.local/bin/env"
-export PATH="$HOME/dotfiles/bin:$PATH"
+export PATH="$DOTFILES/bin:$PATH"
 export PATH="$HOME/.pixi/bin:$PATH"
 export PATH="/opt/homebrew/opt/libpq/bin:$PATH"
 # export PATH="/opt/homebrew/opt/postgresql@15/bin:$PATH"  # moved to remote dev DB on homeserver
 
-[[ -r ~/dotfiles/claude/media-hook.sh ]] && source ~/dotfiles/claude/media-hook.sh
+[[ -r $DOTFILES/claude/media-hook.sh ]] && source $DOTFILES/claude/media-hook.sh
 # Route `claude` through the PII-redacting proxy (fail-closed; `claude-raw` bypasses)
 export ENABLE_LSP_TOOL=1

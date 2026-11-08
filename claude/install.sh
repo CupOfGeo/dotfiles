@@ -32,12 +32,12 @@ if command -v claude >/dev/null 2>&1; then
 fi
 
 # media-hook.sh is intentionally NOT symlinked. zshrc sources it directly
-# from the dotfiles path. When installing this module standalone (without
+# from the repo path. When installing this module standalone (without
 # the zsh module's zshrc), ensure ~/.zshrc has the source line.
 ZSHRC="$HOME/.zshrc"
-MEDIA_HOOK_LINE='[[ -r ~/dotfiles/claude/media-hook.sh ]] && source ~/dotfiles/claude/media-hook.sh'
+MEDIA_HOOK_LINE="[[ -r $MODULE_DIR/media-hook.sh ]] && source $MODULE_DIR/media-hook.sh"
 if [[ -f "$ZSHRC" ]]; then
-  if grep -Fq 'dotfiles/claude/media-hook.sh' "$ZSHRC"; then
+  if grep -Fq 'claude/media-hook.sh' "$ZSHRC"; then
     log_ok "media-hook source line already in $ZSHRC"
   else
     printf '\n%s\n' "$MEDIA_HOOK_LINE" >> "$ZSHRC"
