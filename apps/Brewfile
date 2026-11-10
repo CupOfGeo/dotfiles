@@ -6,7 +6,7 @@
 cask "tailscale-app"
 
 # Browser. Extensions are installed manually from the Web Store; interceptor's
-# unpacked extension also loads manually (see interceptor/README.md).
+# unpacked extension also loads manually (see its upstream README).
 cask "brave-browser"
 
 # Container runtime: colima runs the Linux VM + dockerd; docker/docker-compose
