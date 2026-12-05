@@ -5,7 +5,7 @@ My config + setup scripts, organized as independent modules.
 ## Install on a fresh machine
 
 ```bash
-git clone <this-repo> ~/Code/home-config/dotfiles   # any path works
+git clone <this-repo> ~/Code/home-config/dotfiles   # any path works; zshrc's no-symlink fallback assumes this one
 cd ~/Code/home-config/dotfiles
 ./install.sh
 ```
@@ -96,9 +96,9 @@ a repo diff.
 
 | File | Holds | Created by |
 | --- | --- | --- |
-| `~/.secrets` | env vars, tokens — sourced by `.zshrc` | me, by hand |
+| `~/.secrets` | env vars, tokens — sourced by `.zshrc` | me, by hand never read |
 | `~/.ssh/config.local` | my SSH host entries (tailnet, work, jump hosts) | `ssh/install.sh` |
-| `~/.ssh/id_ed25519` | this machine's private key | `ssh/install.sh` |
+| `~/.ssh/id_ed25519` | this machine's private key | `ssh/install.sh` never read |
 
 `.gitignore` lists `id_ed25519` / `id_rsa` and friends explicitly: the older
 `*_key*` / `*.key` / `*.pem` patterns do **not** match OpenSSH's default key

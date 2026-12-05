@@ -4,12 +4,19 @@
     "ENABLE_LSP_TOOL": "1",
     "ENABLE_TOOL_SEARCH": "true"
   },
+  "attribution": {
+    "commit": "",
+    "pr": ""
+  },
   "permissions": {
-    "defaultMode": "auto",
     "deny": [
       "Read(./.env)",
       "Read(~/.secrets)"
-    ]
+    ],
+    "defaultMode": "auto"
+  },
+  "skillOverrides": {
+    "slack": "off"
   },
   "hooks": {
     "Stop": [
@@ -120,7 +127,8 @@
     "jdtls-lsp@claude-plugins-official": false,
     "superpowers@claude-plugins-official": false,
     "ponytail@ponytail": true,
-    "web-navigation@shopping-local": true
+    "web-navigation@shopping-local": true,
+    "redact-proxy@cupofgeo": true
   },
   "extraKnownMarketplaces": {
     "claude-plugins-official": {
@@ -140,8 +148,29 @@
         "source": "directory",
         "path": "/Users/georgemazzeo/Code/shopping/shopping-plugin"
       }
+    },
+    "cupofgeo": {
+      "source": {
+        "source": "github",
+        "repo": "CupOfGeo/llm-redact-proxy"
+      }
     }
   },
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-fable-5-2": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-sonnet-5-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-haiku-5-5": {
+      "autoCompactWindow": 1000000
+    }
+  },
+  "advisorModel": "fable",
   "tui": "fullscreen",
   "theme": "dark",
   "remoteControlAtStartup": false,
@@ -153,8 +182,5 @@
     ],
     "environment": []
   },
-  "_comment": "media hooks require: brew install nowplaying-cli",
-  "skillOverrides": {
-    "slack": "off"
-  }
+  "_comment": "media hooks require: brew install nowplaying-cli"
 }

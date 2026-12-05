@@ -2,6 +2,8 @@
 [ -f ~/.secrets ] && source ~/.secrets
 # Repo root, resolved through the ~/.zshrc symlink, so the clone can live anywhere.
 DOTFILES=${${(%):-%x}:A:h:h}
+# Fallback if ~/.zshrc was replaced by a plain copy (no symlink to resolve).
+[[ -d $DOTFILES/zsh ]] || DOTFILES=~/Code/home-config/dotfiles
 source $DOTFILES/zsh/aliases.sh
 
 # Auto-color each iTerm2 tab (runs before p10k instant prompt).
